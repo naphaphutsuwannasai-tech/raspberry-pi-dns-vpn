@@ -1,0 +1,28 @@
+; File: bind9/db.home
+; BIND data file for local DNS zone
+
+$TTL    604800
+
+@   IN  SOA ns1.lab.home. admin.lab.home. (
+        2026072801
+        604800
+        86400
+        2419200
+        604800 )
+
+@           IN  NS      ns1.lab.home.
+
+; Name Server
+
+ns1         IN  A       192.x.x.x
+
+; Network Devices
+
+router      IN  A       192.x.x.x
+vpn         IN  A       10.x.x.x
+
+; Sample Hosts
+
+server01    IN  A       192.x.x.x
+server02    IN  A       192.x.x.x
+intranet    IN  A       192.x.x.x
