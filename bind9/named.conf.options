@@ -1,0 +1,23 @@
+acl "trusted" {
+    127.x.x.x/8;
+    192.x.x.x/24;
+    10.x.x.x/24;
+};
+
+options {
+    directory "/var/cache/bind";
+
+    recursion yes;
+    allow-query { trusted; };
+
+    forwarders {
+        8.8.8.8;
+        8.8.4.4;
+    };
+
+    forward only;
+
+    dnssec-validation auto;
+
+    listen-on-v6 { any; };
+};
